@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guest Check-in</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body{font-family:Arial;text-align:center}
+    #result{font-size:28px;margin-top:20px}
+  </style>
+  <script>
+    const guests = {
+      "GUEST001": {name: "Chief Adewale", checkedIn:false},
+      "GUEST002": {name: "Mr & Mrs Okafor", checkedIn:false},
+      "GUEST003": {name: "Pastor John", checkedIn:false},
+      "GUEST004": {name: "Dr Musa", checkedIn:false},
+      "GUEST005": {name: "Mrs Amina", checkedIn:false}
+    };
+  </script>
+</head>
+<body>
+  <h2>Scan Guest QR Code</h2>
+  <div id="reader" style="width:300px;margin:auto;"></div>
+  <div id="result"></div>
+
+  <script>
+    function onScanSuccess(decodedText){
+      let result = document.getElementById("result");
+
+      if(guests[decodedText]){
+        if(guests[decodedText].checkedIn){
+          result.innerHTML="⚠️ ALREADY CHECKED IN";
+        }else{
+          guests[decodedText].checkedIn=true;
+          result.innerHTML="✅ WELCOME "+guests[decodedText].name;
+        }
+      }else{
+        result.innerHTML="❌ GUEST NOT RECOGNIZED";
+      }
+    }
+
+    new Html5QrcodeScanner("reader",{fps:10,qrbox:250}).render(onScanSuccess);
+  </script>
+</body>
+</html>

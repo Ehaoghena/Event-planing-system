@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Dashboard</title>
+  <script>
+    const guests = {
+      "GUEST001": {name: "Chief Adewale", checkedIn:false},
+      "GUEST002": {name: "Mr & Mrs Okafor", checkedIn:false},
+      "GUEST003": {name: "Pastor John", checkedIn:false},
+      "GUEST004": {name: "Dr Musa", checkedIn:false},
+      "GUEST005": {name: "Mrs Amina", checkedIn:false}
+    };
+  </script>
+</head>
+<body>
+  <h2>Event Dashboard</h2>
+  <h3 id="count"></h3>
+  <ul id="list"></ul>
+
+  <script>
+    function update(){
+      let total = Object.keys(guests).length;
+      let inside = 0;
+
+      let list = document.getElementById("list");
+      list.innerHTML="";
+
+      for(let id in guests){
+        let li=document.createElement("li");
+        li.innerText=guests[id].name + (guests[id].checkedIn ? " ✔" : " ❌");
+        if(guests[id].checkedIn) inside++;
+        list.appendChild(li);
+      }
+
+      document.getElementById("count").innerText =
+        "Guests Checked In: "+inside+" / "+total;
+    }
+
+    setInterval(update,1000);
+  </script>
+</body>
+</html>

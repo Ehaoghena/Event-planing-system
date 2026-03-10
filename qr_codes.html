@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QR Generator</title>
+  <!-- QR code library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Guest list embedded directly -->
+  <script>
+    const guests = {
+      "GUEST001": {name: "Chief Adewale", checkedIn:false},
+      "GUEST002": {name: "Mr & Mrs Okafor", checkedIn:false},
+      "GUEST003": {name: "Pastor John", checkedIn:false},
+      "GUEST004": {name: "Dr Musa", checkedIn:false},
+      "GUEST005": {name: "Mrs Amina", checkedIn:false}
+    };
+  </script>
+</head>
+<body>
+  <h2>Guest QR Codes</h2>
+  <div id="codes"></div>
+
+  <script>
+    const container = document.getElementById("codes");
+
+    for (let id in guests) {
+      let div = document.createElement("div");
+      div.style.margin="20px";
+
+      let name = document.createElement("p");
+      name.innerText = guests[id].name + " (" + id + ")";
+
+      let qr = document.createElement("div");
+      new QRCode(qr,{text:id,width:120,height:120});
+
+      div.appendChild(name);
+      div.appendChild(qr);
+      container.appendChild(div);
+    }
+  </script>
+</body>
+</html>
